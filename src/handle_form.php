@@ -1,4 +1,8 @@
 <?php
+require __DIR__ . '/../vendor/autoload.php';
+ 
+use Respect\Validation\Validator as valid;
+ 
 header('Content-Type: text/html; charset=UTF-8');
 echo '<link rel="stylesheet" href="../public/style.css">';
  
@@ -8,13 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
  
     $errors = [];
  
-    // Валідація
-    if ($name === '') {
+    if (!valid::stringType()->notEmpty()->validate($name)) {
         $errors[] = "Поле 'Ім’я' не може бути порожнім.";
     }
-    if ($email === '') {
-        $errors[] = "Поле 'Email' не може бути порожнім.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+ 
+    if (!valid::email()->validate($email)) {
         $errors[] = "Введіть коректний email.";
     }
  
