@@ -1,0 +1,18 @@
+{
+    "name": "panasyuk7794-oss/lab14_forms",
+    "description": "MARIA",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Panasyuk7794Oss\\Lab14Forms\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "panasyuk7794-oss",
+            "email": "panasyuk7794@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {}
+}
